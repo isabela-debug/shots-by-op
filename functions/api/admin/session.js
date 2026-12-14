@@ -1,0 +1,1 @@
+export async function onRequestGet({data,env}){return Response.json({email:data.user.email,bindings:{database:!!env.DB,media:!!env.MEDIA}})}
