@@ -8,7 +8,7 @@ if(d.website)return reply({ok:true});
 const get=k=>typeof d[k]==="string"?d[k].trim():"";
 const name=get("name"),email=get("email"),phone=get("phone"),message=get("message"),id=get("id");
 if(!name||name.length>120||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||phone.length>50||!message||message.length>5000||!/^[a-f0-9-]{36}$/.test(id))return reply({error:"Please check your form details."},400);
-const from=env.CONTACT_FROM||"Owen Primeau — Shot by OP <hello@shotbyop.com>",to=env.CONTACT_TO||"isabela@apresconsulting.com";
+const from=env.CONTACT_FROM||"Owen Primeau — Shot by OP <hello@shotbyop.com>",to=env.CONTACT_TO||"shotbyop@gmail.com";
 async function send(payload,suffix){const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json","Idempotency-Key":"contact/"+id+"/"+suffix},body:JSON.stringify({from,...payload})});return r.ok}
 try{
 const notified=await send({to:[to],reply_to:email,subject:"New Inquiry | Shot by OP",text:"Someone has reached out through shotbyop.com!\n\nName: "+name+"\nEmail: "+email+"\nPhone: "+(phone||"Not provided")+"\n\nMessage:\n"+message},"inquiry");
