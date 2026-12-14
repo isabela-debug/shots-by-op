@@ -1,0 +1,1 @@
+import {seo,pages} from "../lib/seo.js";export async function onRequestGet({request,env}){const r=await env.ASSETS.fetch(new URL("/index.html",request.url));return new Response(seo(await r.text(),{...pages.about,type:"AboutPage"},"about"),{headers:{"Content-Type":"text/html; charset=utf-8"}})}
