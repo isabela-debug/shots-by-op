@@ -1,0 +1,2 @@
+import {authenticate} from "../../../lib/admin-auth.js";
+export async function onRequest(context){const user=await authenticate(context.request);if(!user)return Response.json({error:"Unauthorized"},{status:401,headers:{"Cache-Control":"no-store"}});context.data.user=user;const response=await context.next();const result=new Response(response.body,response);result.headers.set("Cache-Control","no-store");return result;}
